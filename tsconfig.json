@@ -1,0 +1,46 @@
+/* Base TypeScript config for the angular-ui-kit monorepo. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    /* Strict mode enabled explicitly so all strict family checks stay enforced across TS upgrades. */
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "paths": {
+      /* Points demo imports to the compiled ui-kit package to validate the real public API. */
+      "ui-kit": ["./dist/ui-kit"],
+      /* Path alias for demo feature modules and shared building blocks (barrel-only imports). */
+      "@demo/*": ["./projects/demo/src/*"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    /* Enforces strict type checking inside Angular HTML templates. */
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/ui-kit/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ui-kit/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/demo/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/demo/tsconfig.spec.json"
+    }
+  ]
+}

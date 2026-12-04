@@ -1,0 +1,119 @@
+<main class="specimen">
+  <header class="specimen__masthead">
+    <span class="specimen__index">SPECIMEN 01 / UI-KIT</span>
+    <h1 class="specimen__title">Button</h1>
+    <p class="specimen__lead">
+      Ação tátil com sombra deslocada de 2px, tipografia estrutural e estados acessíveis prontos
+      para consumo via biblioteca <code>ui-kit</code>.
+    </p>
+  </header>
+
+  <section class="specimen__grid" aria-label="Bancada interativa do botão">
+    <!-- Asymmetric primary stage -->
+    <div class="specimen__stage">
+      <div class="specimen__stage-header">
+        <span class="specimen__label">LIVE STAGE</span>
+        <span class="specimen__telemetry">
+          PRESSES: <strong>{{ store.pressCount() }}</strong>
+        </span>
+      </div>
+
+      <div class="specimen__canvas">
+        <uk-button
+          [variant]="store.variant()"
+          [size]="store.size()"
+          [disabled]="store.disabled()"
+          [loading]="store.loading()"
+          [fullWidth]="store.fullWidth()"
+          (pressed)="store.recordPress()"
+        >
+          Executar ação
+        </uk-button>
+      </div>
+
+      <p class="specimen__hint">
+        Dica: teste navegação por teclado (<code>Tab</code> + <code>Enter</code> /
+        <code>Space</code>) para validar foco visível.
+      </p>
+    </div>
+
+    <!-- Utilitarian control rail -->
+    <aside class="specimen__rail" aria-label="Controles do componente">
+      <div class="specimen__rail-header">
+        <span class="specimen__label">PROPS</span>
+        <uk-button variant="ghost" size="sm" (pressed)="store.reset()">Resetar</uk-button>
+      </div>
+
+      <div class="specimen__group">
+        <span class="specimen__group-title">Variant</span>
+        <div class="specimen__chips">
+          @for (variant of variants; track variant) {
+            <button
+              type="button"
+              class="specimen__chip"
+              [class.specimen__chip--active]="store.variant() === variant"
+              (click)="store.setVariant(variant)"
+            >
+              {{ variant }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="specimen__group">
+        <span class="specimen__group-title">Size</span>
+        <div class="specimen__chips">
+          @for (size of sizes; track size) {
+            <button
+              type="button"
+              class="specimen__chip"
+              [class.specimen__chip--active]="store.size() === size"
+              (click)="store.setSize(size)"
+            >
+              {{ size }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="specimen__group">
+        <span class="specimen__group-title">Flags</span>
+        <label class="specimen__toggle">
+          <input type="checkbox" [checked]="store.disabled()" (change)="store.toggleDisabled()" />
+          <span>disabled</span>
+        </label>
+        <label class="specimen__toggle">
+          <input type="checkbox" [checked]="store.loading()" (change)="store.toggleLoading()" />
+          <span>loading</span>
+        </label>
+        <label class="specimen__toggle">
+          <input type="checkbox" [checked]="store.fullWidth()" (change)="store.toggleFullWidth()" />
+          <span>fullWidth</span>
+        </label>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Static specimen matrix across all variants -->
+  <section class="specimen__matrix" aria-label="Matriz de variantes">
+    <div class="specimen__matrix-header">
+      <span class="specimen__label">VARIANT MATRIX</span>
+      <span class="specimen__meta">4 variantes · 3 escalas</span>
+    </div>
+
+    <div class="specimen__matrix-rows">
+      @for (variant of variants; track variant) {
+        <div class="specimen__matrix-row">
+          <span class="specimen__matrix-key">{{ variant }}</span>
+          <div class="specimen__matrix-items">
+            @for (size of sizes; track size) {
+              <uk-button [variant]="variant" [size]="size" (pressed)="store.recordPress()">
+                {{ variant }} / {{ size }}
+              </uk-button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</main>

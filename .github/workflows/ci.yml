@@ -1,0 +1,43 @@
+# Continuous Integration pipeline for angular-ui-kit.
+# Runs lint, formatting check, build (ui-kit + demo), and unit tests on every push.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality-gate:
+    name: Lint, Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Pin Node 24 LTS to match the local development toolchain.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      # Deterministic install using package-lock.json.
+      - name: Install dependencies
+        run: npm ci
+
+      # Static analysis (TypeScript, Angular templates, a11y, and module boundaries).
+      - name: Lint workspace
+        run: npm run lint
+
+      # Verify code formatting matches Prettier rules.
+      - name: Check formatting
+        run: npm run format:check
+
+      # Build ui-kit first (produces dist/ui-kit), then build the demo application.
+      - name: Build library and demo
+        run: npm run build
+
+      # Run Vitest unit tests for both ui-kit and demo in non-watch mode.
+      - name: Run unit tests
+        run: npm test

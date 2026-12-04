@@ -1,0 +1,159 @@
+/* Co-located styles for UkButtonComponent — relies exclusively on ui-kit CSS tokens. */
+:host {
+  display: inline-block;
+}
+
+:host(:has(.uk-btn--full)) {
+  display: block;
+  width: 100%;
+}
+
+.uk-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uk-space-2);
+  border: var(--uk-border-width) solid var(--uk-color-border);
+  border-radius: var(--uk-radius-sm);
+  font-family: var(--uk-font-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  /* Signature tactile offset shadow — collapses physically on active press. */
+  box-shadow: var(--uk-shadow-offset);
+  transition:
+    transform var(--uk-transition-tactile),
+    box-shadow var(--uk-transition-tactile),
+    background-color var(--uk-transition-tactile),
+    color var(--uk-transition-tactile);
+}
+
+.uk-btn:focus-visible {
+  outline: 2px solid var(--uk-color-focus);
+  outline-offset: 3px;
+}
+
+.uk-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--uk-color-ink);
+}
+
+.uk-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+  box-shadow: none;
+}
+
+/* Variants */
+.uk-btn--primary {
+  background-color: var(--uk-color-accent);
+  color: var(--uk-color-ink-inverse);
+}
+
+.uk-btn--primary:hover:not(:disabled) {
+  background-color: var(--uk-color-accent-hover);
+}
+
+.uk-btn--secondary {
+  background-color: var(--uk-color-surface);
+  color: var(--uk-color-ink);
+}
+
+.uk-btn--secondary:hover:not(:disabled) {
+  background-color: var(--uk-color-surface-subtle);
+}
+
+.uk-btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--uk-color-ink);
+  box-shadow: none;
+}
+
+.uk-btn--ghost:hover:not(:disabled) {
+  background-color: var(--uk-color-surface-subtle);
+  border-color: var(--uk-color-border-subtle);
+}
+
+.uk-btn--ghost:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.uk-btn--danger {
+  background-color: var(--uk-color-danger);
+  color: var(--uk-color-ink-inverse);
+}
+
+.uk-btn--danger:hover:not(:disabled) {
+  background-color: var(--uk-color-danger-hover);
+}
+
+/* Sizes */
+.uk-btn--sm {
+  min-height: 2rem;
+  padding: 0 var(--uk-space-3);
+  font-size: 0.8125rem;
+}
+
+.uk-btn--md {
+  min-height: 2.5rem;
+  padding: 0 var(--uk-space-4);
+  font-size: 0.875rem;
+}
+
+.uk-btn--lg {
+  min-height: 3rem;
+  padding: 0 var(--uk-space-6);
+  font-size: 0.9375rem;
+}
+
+.uk-btn--full {
+  width: 100%;
+}
+
+/* Loading spinner */
+.uk-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-2);
+}
+
+.uk-btn__spinner {
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: uk-spin 650ms linear infinite;
+}
+
+.uk-btn__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes uk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uk-btn,
+  .uk-btn__spinner {
+    transition: none;
+    animation: none;
+  }
+}

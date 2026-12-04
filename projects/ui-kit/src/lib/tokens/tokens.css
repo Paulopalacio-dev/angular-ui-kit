@@ -1,0 +1,43 @@
+/*
+ * Design tokens for ui-kit — "Swiss Editorial Utilitarian" aesthetic.
+ * Single source of truth via CSS custom properties so consumers can theme without recompiling.
+ */
+:root {
+  /* Color system: warm paper neutral + deep ink + vermilion signal accent */
+  --uk-color-paper: #f6f4ef;
+  --uk-color-surface: #ffffff;
+  --uk-color-surface-subtle: #ece8df;
+  --uk-color-ink: #141413;
+  --uk-color-ink-muted: #57544d;
+  --uk-color-ink-inverse: #f6f4ef;
+  --uk-color-accent: #d9411e;
+  --uk-color-accent-hover: #bd3314;
+  --uk-color-danger: #9f1d1d;
+  --uk-color-danger-hover: #7f1616;
+  --uk-color-border: #141413;
+  --uk-color-border-subtle: #cfc9bc;
+  --uk-color-focus: #0f4c81;
+
+  /* Typography: expressive display serif, crisp UI sans, tabular technical mono */
+  --uk-font-display: 'Fraunces', Georgia, serif;
+  --uk-font-sans: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --uk-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing rhythm (4px base grid) */
+  --uk-space-1: 0.25rem;
+  --uk-space-2: 0.5rem;
+  --uk-space-3: 0.75rem;
+  --uk-space-4: 1rem;
+  --uk-space-5: 1.25rem;
+  --uk-space-6: 1.5rem;
+  --uk-space-8: 2rem;
+
+  /* Geometry and tactile offset shadow */
+  --uk-radius-sm: 2px;
+  --uk-border-width: 1.5px;
+  --uk-shadow-offset: 2px 2px 0 var(--uk-color-ink);
+  --uk-shadow-offset-lg: 4px 4px 0 var(--uk-color-ink);
+
+  /* Purposeful, snappy motion curve */
+  --uk-transition-tactile: 110ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

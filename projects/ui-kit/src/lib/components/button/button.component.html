@@ -1,0 +1,17 @@
+<!-- Native button element preserves built-in keyboard, form, and screen-reader semantics. -->
+<button
+  [attr.type]="type()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [disabled]="isDisabled()"
+  [class]="buttonClasses()"
+  (click)="handleClick($event)"
+>
+  @if (loading()) {
+    <span class="uk-btn__spinner" aria-hidden="true"></span>
+    <span class="uk-btn__sr-only">Carregando</span>
+  }
+  <span class="uk-btn__content">
+    <ng-content />
+  </span>
+</button>

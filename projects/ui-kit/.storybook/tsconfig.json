@@ -1,0 +1,11 @@
+/* TypeScript config dedicated to compiling ui-kit Storybook stories. */
+{
+  "extends": "../tsconfig.lib.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true
+  },
+  "exclude": ["../src/**/*.spec.ts"],
+  "include": ["../src/**/*.stories.*", "./preview.ts"]
+}

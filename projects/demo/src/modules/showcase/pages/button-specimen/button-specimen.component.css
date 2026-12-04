@@ -1,0 +1,206 @@
+/* Co-located styles for ButtonSpecimenPageComponent — Swiss Editorial Utilitarian layout. */
+.specimen {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.specimen__masthead {
+  border-bottom: 1.5px solid var(--uk-color-border);
+  padding-bottom: 1.75rem;
+}
+
+.specimen__index {
+  display: inline-block;
+  font-family: var(--uk-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--uk-color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.specimen__title {
+  margin: 0;
+  font-family: var(--uk-font-display);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.specimen__lead {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--uk-color-ink-muted);
+}
+
+.specimen__lead code,
+.specimen__hint code {
+  font-family: var(--uk-font-mono);
+  font-size: 0.875em;
+  background-color: var(--uk-color-surface-subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--uk-radius-sm);
+}
+
+/* Asymmetric 1.6fr / 1fr workbench grid */
+.specimen__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.specimen__stage,
+.specimen__rail,
+.specimen__matrix {
+  background-color: var(--uk-color-surface);
+  border: 1.5px solid var(--uk-color-border);
+  box-shadow: var(--uk-shadow-offset-lg);
+}
+
+.specimen__stage {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.specimen__stage-header,
+.specimen__rail-header,
+.specimen__matrix-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--uk-color-border-subtle);
+  padding-bottom: 0.75rem;
+}
+
+.specimen__label,
+.specimen__telemetry,
+.specimen__meta,
+.specimen__group-title,
+.specimen__matrix-key {
+  font-family: var(--uk-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uk-color-ink-muted);
+}
+
+.specimen__telemetry strong {
+  color: var(--uk-color-accent);
+  font-weight: 600;
+}
+
+.specimen__canvas {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--uk-color-paper);
+  background-image: radial-gradient(var(--uk-color-border-subtle) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--uk-color-border-subtle);
+}
+
+.specimen__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--uk-color-ink-muted);
+}
+
+.specimen__rail {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.specimen__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.specimen__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.specimen__chip {
+  font-family: var(--uk-font-mono);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--uk-color-paper);
+  color: var(--uk-color-ink);
+  border: 1px solid var(--uk-color-border-subtle);
+  border-radius: var(--uk-radius-sm);
+  cursor: pointer;
+}
+
+.specimen__chip--active {
+  background-color: var(--uk-color-ink);
+  color: var(--uk-color-ink-inverse);
+  border-color: var(--uk-color-ink);
+}
+
+.specimen__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--uk-font-mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.specimen__matrix {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.specimen__matrix-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.specimen__matrix-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--uk-color-border-subtle);
+}
+
+.specimen__matrix-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.specimen__matrix-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 780px) {
+  .specimen__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specimen__matrix-row {
+    grid-template-columns: 1fr;
+  }
+}

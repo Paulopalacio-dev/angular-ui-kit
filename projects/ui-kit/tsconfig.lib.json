@@ -1,0 +1,10 @@
+/* TypeScript config for building the ui-kit library (excludes tests and Storybook stories). */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "types": []
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["**/*.spec.ts", "**/*.stories.ts", ".storybook/**/*.ts"]
+}
